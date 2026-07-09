@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' — SOP Wiki' : 'SOP Wiki — 团队知识中心' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">📚 SOP Wiki</a>
+      <% if (currentUser) { %>
+      <div class="nav-links">
+        <a href="/docs" class="nav-link">文档</a>
+        <a href="/categories" class="nav-link">分类</a>
+        <a href="/search" class="nav-link">🔍 搜索</a>
+        <% if (isAdmin) { %>
+        <a href="/admin/users" class="nav-link">👥 用户管理</a>
+        <% } %>
+        <span class="nav-user">
+          <%= currentUser.username %>
+          <span class="role-badge role-<%= currentUser.role %>"><%= currentUser.role %></span>
+        </span>
+        <a href="/logout" class="nav-link">退出</a>
+      </div>
+      <% } %>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success) { %>
+    <div class="alert alert-success"><%= success %></div>
+    <% } %>
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>SOP Wiki v1.0 — 轻量级团队知识中心</small>
+    </div>
+  </footer>
+</body>
+</html>

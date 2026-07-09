@@ -1,0 +1,41 @@
+<%- include('_header', { title: '搜索' }) %>
+
+<div class="page-header">
+  <h2>🔍 全文搜索</h2>
+</div>
+
+<form method="GET" action="/search" class="search-form">
+  <div class="search-input-group">
+    <input type="text" name="q" value="<%= query %>" placeholder="搜索文档标题和内容..." class="search-input" autofocus>
+    <button type="submit" class="btn btn-primary search-btn">搜索</button>
+  </div>
+  <% if (query) { %>
+  <p class="search-hint">搜索 "<strong><%= query %></strong>" — 找到 <strong><%= results.length %></strong> 条结果</p>
+  <% } %>
+</form>
+
+<% if (query && results.length === 0) { %>
+<div class="empty-state">
+  <p>🔎 没有找到匹配的文档</p>
+  <p class="hint">试试用不同的关键词搜索，或检查拼写。</p>
+</div>
+<% } else if (results.length > 0) { %>
+<div class="search-results">
+  <% results.forEach(r => { %>
+  <div class="search-result-item">
+    <a href="/docs/<%= r.slug %>" class="search-result-title"><%= r.title %></a>
+    <div class="search-result-meta">
+      <% if (r.category_name) { %>
+      <span class="category-tag"><%= r.category_name %></span>
+      <% } %>
+      <span class="status-badge status-<%= r.status %>"><%= r.status === 'published' ? '已发布' : r.status === 'draft' ? '草稿' : '已归档' %></span>
+      <span><%= r.author_name %></span>
+      <span><%= r.updated_at %></span>
+    </div>
+    <p class="search-snippet"><%- r.snippet %></p>
+  </div>
+  <% }) %>
+</div>
+<% } %>
+
+<%- include('_footer') %>

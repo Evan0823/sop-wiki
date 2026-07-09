@@ -1,0 +1,7 @@
+<%- include('_header', { title: '出错了' }) %>
+<div class="error-page">
+  <h1><%= status || 500 %></h1>
+  <p><%= typeof message !== 'undefined' ? message : '服务器内部错误' %></p>
+  <a href="/" class="btn btn-primary">返回首页</a>
+</div>
+<%- include('_footer') %>

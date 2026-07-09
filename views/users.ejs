@@ -1,0 +1,66 @@
+<%- include('_header', { title: '用户管理' }) %>
+
+<div class="page-header">
+  <h2>👥 用户管理</h2>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>用户列表</h3>
+    <span class="hint">共 <%= users.length %> 人</span>
+  </div>
+  <div class="card-body">
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>用户名</th>
+          <th>角色</th>
+          <th>注册时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(user => { %>
+        <tr>
+          <td><%= user.id %></td>
+          <td>
+            <strong><%= user.username %></strong>
+            <% if (currentUser && currentUser.id === user.id) { %>
+            <span class="hint">（你）</span>
+            <% } %>
+          </td>
+          <td><span class="role-badge role-<%= user.role %>"><%= user.role %></span></td>
+          <td><%= user.created_at %></td>
+          <td>
+            <% if (currentUser && currentUser.id !== user.id) { %>
+            <form method="POST" action="/admin/users/<%= user.id %>/role" class="inline-form">
+              <select name="role" onchange="this.form.submit()">
+                <option value="admin" <%= user.role === 'admin' ? 'selected' : '' %>>admin</option>
+                <option value="editor" <%= user.role === 'editor' ? 'selected' : '' %>>editor</option>
+                <option value="viewer" <%= user.role === 'viewer' ? 'selected' : '' %>>viewer</option>
+              </select>
+            </form>
+            <% } else { %>
+            <span class="hint">当前用户</span>
+            <% } %>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+  <div class="card-header"><h3>💡 角色说明</h3></div>
+  <div class="card-body">
+    <table>
+      <tr><td><span class="role-badge role-admin">admin</span></td><td>管理员 — 全部权限，可管理用户和分类</td></tr>
+      <tr><td><span class="role-badge role-editor">editor</span></td><td>编辑者 — 可创建和编辑文档</td></tr>
+      <tr><td><span class="role-badge role-viewer">viewer</span></td><td>观察者 — 只读访问</td></tr>
+    </table>
+  </div>
+</div>
+
+<%- include('_footer') %>

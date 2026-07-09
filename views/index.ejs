@@ -1,0 +1,85 @@
+<%- include('_header', { title: '工作台' }) %>
+
+<div class="dashboard">
+  <!-- 统计卡片 -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-number"><%= stats.docCount %></span>
+      <span class="stat-label">文档</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number"><%= stats.categoryCount %></span>
+      <span class="stat-label">分类</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number"><%= stats.userCount %></span>
+      <span class="stat-label">用户</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- 最近文档 -->
+    <div class="card">
+      <div class="card-header">
+        <h3>📄 最近更新的文档</h3>
+        <% if (canEdit) { %>
+        <a href="/docs/new" class="btn btn-sm btn-primary">+ 新建文档</a>
+        <% } %>
+      </div>
+      <div class="card-body">
+        <% if (recentDocs.length === 0) { %>
+        <p class="empty">还没有文档，<a href="/docs/new">创建第一篇</a></p>
+        <% } else { %>
+        <ul class="doc-list">
+          <% recentDocs.forEach(doc => { %>
+          <li class="doc-item">
+            <a href="/docs/<%= doc.slug %>" class="doc-title-link"><%= doc.title %></a>
+            <div class="doc-meta">
+              <% if (doc.category_name) { %>
+              <a href="/docs?category=<%= doc.category_slug %>" class="category-tag"><%= doc.category_name %></a>
+              <% } %>
+              <span class="doc-status status-<%= doc.status %>"><%= doc.status === 'published' ? '已发布' : doc.status === 'draft' ? '草稿' : '已归档' %></span>
+              <span class="doc-author"><%= doc.author_name %></span>
+              <span class="doc-date"><%= doc.updated_at %></span>
+            </div>
+          </li>
+          <% }) %>
+        </ul>
+        <% } %>
+      </div>
+      <% if (recentDocs.length >= 10) { %>
+      <div class="card-footer">
+        <a href="/docs">查看全部文档 →</a>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- 分类概览 -->
+    <div class="card">
+      <div class="card-header">
+        <h3>📁 分类</h3>
+        <% if (isAdmin) { %>
+        <a href="/categories" class="btn btn-sm">管理</a>
+        <% } %>
+      </div>
+      <div class="card-body">
+        <% if (categories.length === 0) { %>
+        <p class="empty">暂无分类</p>
+        <% } else { %>
+        <ul class="category-list">
+          <% categories.forEach(cat => { %>
+          <li class="cat-item">
+            <a href="/docs?category=<%= cat.slug %>" class="cat-link">
+              📁 <%= cat.name %>
+              <span class="cat-count"><%= cat.doc_count %> 篇</span>
+            </a>
+          </li>
+          <% }) %>
+        </ul>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('_footer') %>

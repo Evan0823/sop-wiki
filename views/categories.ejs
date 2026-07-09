@@ -1,0 +1,60 @@
+<%- include('_header', { title: '分类管理' }) %>
+
+<div class="page-header">
+  <h2>📁 分类管理</h2>
+</div>
+
+<div class="dashboard-grid">
+  <div class="card">
+    <div class="card-header"><h3>全部分类</h3></div>
+    <div class="card-body">
+      <% if (categories.length === 0) { %>
+      <p class="empty">暂无分类</p>
+      <% } else { %>
+      <table class="doc-table">
+        <thead>
+          <tr><th>名称</th><th>标识</th><th>描述</th><th>文档数</th><% if (isAdmin) { %><th>操作</th><% } %></tr>
+        </thead>
+        <tbody>
+          <% categories.forEach(cat => { %>
+          <tr>
+            <td><a href="/docs?category=<%= cat.slug %>"><strong>📁 <%= cat.name %></strong></a></td>
+            <td><code><%= cat.slug %></code></td>
+            <td><%= cat.description || '—' %></td>
+            <td><%= cat.doc_count %></td>
+            <% if (isAdmin) { %>
+            <td>
+              <form method="POST" action="/categories/<%= cat.slug %>/delete" onsubmit="return confirm('确定删除分类「<%= cat.name %>」？关联的文档不会被删除。')">
+                <button type="submit" class="btn btn-sm btn-danger">删除</button>
+              </form>
+            </td>
+            <% } %>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (isAdmin) { %>
+  <div class="card">
+    <div class="card-header"><h3>➕ 新建分类</h3></div>
+    <div class="card-body">
+      <form method="POST" action="/categories/new">
+        <div class="form-group">
+          <label for="name">分类名称</label>
+          <input type="text" id="name" name="name" required placeholder="例如：IT运维">
+        </div>
+        <div class="form-group">
+          <label for="description">描述（可选）</label>
+          <input type="text" id="description" name="description" placeholder="简要描述此分类的用途">
+        </div>
+        <button type="submit" class="btn btn-primary">创建分类</button>
+      </form>
+    </div>
+  </div>
+  <% } %>
+</div>
+
+<%- include('_footer') %>

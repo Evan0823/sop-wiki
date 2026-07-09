@@ -1,0 +1,26 @@
+<%- include('_header', { title: '注册' }) %>
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>注册新账号</h2>
+    <p class="hint">第一个注册的用户自动成为<strong>管理员</strong>，后续用户默认为观察者。</p>
+    <form method="POST" action="/register">
+      <div class="form-group">
+        <label for="username">用户名</label>
+        <input type="text" id="username" name="username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">密码（至少 6 位）</label>
+        <input type="password" id="password" name="password" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label for="password2">确认密码</label>
+        <input type="password" id="password2" name="password2" required minlength="6">
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">注册</button>
+    </form>
+    <p class="auth-switch">
+      已有账号？<a href="/login">去登录</a>
+    </p>
+  </div>
+</div>
+<%- include('_footer') %>

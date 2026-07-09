@@ -1,0 +1,72 @@
+<%- include('_header', { title: '文档列表' }) %>
+
+<div class="page-header">
+  <div class="page-header-left">
+    <h2>
+      <% if (currentCategory) { %>
+      📁 <%= currentCategory.name %> <span class="hint">(<%= docs.length %> 篇)</span>
+      <% } else { %>
+      📄 全部文档 <span class="hint">(<%= docs.length %> 篇)</span>
+      <% } %>
+    </h2>
+    <div class="category-filter">
+      <a href="/docs" class="filter-link <%= !currentCategory ? 'active' : '' %>">全部</a>
+      <% categories.forEach(cat => { %>
+      <a href="/docs?category=<%= cat.slug %>" class="filter-link <%= currentCategory && currentCategory.slug === cat.slug ? 'active' : '' %>">
+        <%= cat.name %>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+  <% if (canEdit) { %>
+  <a href="/docs/new<%= currentCategory ? '?category=' + currentCategory.slug : '' %>" class="btn btn-primary">+ 新建文档</a>
+  <% } %>
+</div>
+
+<% if (docs.length === 0) { %>
+<div class="empty-state">
+  <p>📭 这里还没有文档</p>
+  <% if (canEdit) { %>
+  <a href="/docs/new" class="btn btn-primary">创建第一篇</a>
+  <% } %>
+</div>
+<% } else { %>
+<div class="doc-table-wrapper">
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>标题</th>
+        <th>分类</th>
+        <th>状态</th>
+        <th>作者</th>
+        <th>更新时间</th>
+        <% if (canEdit) { %><th>操作</th><% } %>
+      </tr>
+    </thead>
+    <tbody>
+      <% docs.forEach(doc => { %>
+      <tr>
+        <td><a href="/docs/<%= doc.slug %>" class="doc-link"><strong><%= doc.title %></strong></a></td>
+        <td>
+          <% if (doc.category_name) { %>
+          <a href="/docs?category=<%= doc.category_slug %>" class="category-tag"><%= doc.category_name %></a>
+          <% } else { %>
+          <span class="hint">—</span>
+          <% } %>
+        </td>
+        <td><span class="status-badge status-<%= doc.status %>"><%= doc.status === 'published' ? '已发布' : doc.status === 'draft' ? '草稿' : '已归档' %></span></td>
+        <td><%= doc.author_name %></td>
+        <td class="date-cell"><%= doc.updated_at.substring(0, 16) %></td>
+        <% if (canEdit) { %>
+        <td class="actions-cell">
+          <a href="/docs/<%= doc.slug %>/edit" class="btn btn-sm">编辑</a>
+        </td>
+        <% } %>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<%- include('_footer') %>

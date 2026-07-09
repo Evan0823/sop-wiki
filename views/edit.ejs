@@ -1,0 +1,82 @@
+<%- include('_header', { title: doc ? '编辑：' + doc.title : '新建文档' }) %>
+
+<div class="page-header">
+  <h2><%= doc ? '✏️ 编辑文档' : '➕ 新建文档' %></h2>
+  <a href="<%= doc ? '/docs/' + doc.slug : '/docs' %>" class="btn">取消</a>
+</div>
+
+<form method="POST" class="edit-form">
+  <div class="form-row">
+    <div class="form-group flex-grow">
+      <label for="title">标题</label>
+      <input type="text" id="title" name="title" value="<%= doc ? doc.title : '' %>" required autofocus placeholder="输入文档标题...">
+    </div>
+    <div class="form-group">
+      <label for="status">状态</label>
+      <select id="status" name="status">
+        <option value="published" <%= doc && doc.status === 'published' ? 'selected' : '' %>>已发布</option>
+        <option value="draft" <%= doc && doc.status === 'draft' ? 'selected' : '' %>>草稿</option>
+        <option value="archived" <%= doc && doc.status === 'archived' ? 'selected' : '' %>>已归档</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="category_id">分类</label>
+    <select id="category_id" name="category_id">
+      <option value="">— 无分类 —</option>
+      <% categories.forEach(cat => { %>
+      <option value="<%= cat.id %>" <%= (doc && doc.category_id === cat.id) || categorySlug === cat.slug ? 'selected' : '' %>><%= cat.name %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="content">内容 <span class="hint">（支持 Markdown 语法）</span></label>
+    <div class="editor-wrapper">
+      <textarea id="content" name="content" rows="20" required placeholder="# 在此编写 SOP 内容...&#10;&#10;支持 Markdown 语法：&#10;- **加粗** 和 *斜体*&#10;- 列表和表格&#10;- `行内代码` 和代码块&#10;- [链接](url) 和图片"><%= doc ? doc.content : '' %></textarea>
+      <div class="editor-help">
+        <details>
+          <summary>📝 Markdown 快速参考</summary>
+          <div class="md-ref">
+            <pre># 一级标题
+## 二级标题
+### 三级标题
+
+**加粗**  *斜体*  ~~删除线~~
+
+- 无序列表
+- 项目二
+
+1. 有序列表
+2. 项目二
+
+| 列1 | 列2 |
+|-----|-----|
+| A   | B   |
+
+> 引用块
+
+`行内代码`
+
+```js
+// 代码块
+console.log('hello')
+```
+
+--- 分割线</pre>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary btn-lg">
+      <%= doc ? '💾 保存修改' : '📄 发布文档' %>
+    </button>
+    <a href="<%= doc ? '/docs/' + doc.slug : '/docs' %>" class="btn">取消</a>
+  </div>
+</form>
+
+<%- include('_footer') %>
