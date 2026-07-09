@@ -17,6 +17,11 @@ sop-wiki/
 ├── server.js          # Express 服务端（路由 + 中间件 + 认证）
 ├── db.js              # 数据库层（sql.js WASM 版 SQLite）
 ├── seed.js            # 种子数据（3 用户 + 5 分类 + 20 篇 SOP）
+├── scripts/
+│   ├── import-sql-functions.js   # 飞书：导入 StarRocks SQL 函数文档
+│   ├── import-sql-refs.js        # 飞书：导入 StarRocks SQL 参考文档
+│   ├── import-table-design.js    # 飞书：导入 StarRocks 表设计文档
+│   └── add-crosslinks.js         # 飞书：文档间自动建立超链接
 ├── package.json
 ├── public/
 │   └── style.css      # 全局样式
@@ -56,6 +61,26 @@ sop-wiki/
 
 - **第一个注册的用户**自动成为 admin
 - 后续注册的用户默认为 viewer，需 admin 手动提权
+
+## 飞书知识库同步工具
+
+`sop-wiki` 同时包含一套飞书知识库导入脚本，用于将 GitHub 开源文档批量同步到飞书 Wiki：
+
+| 脚本 | 功能 |
+|------|------|
+| `import-sql-functions.js` | 导入 StarRocks SQL 函数文档 |
+| `import-sql-refs.js` | 导入 StarRocks SQL 参考文档 |
+| `import-table-design.js` | 导入 StarRocks 表设计文档 |
+| `add-crosslinks.js` | 扫描文档中的文本引用，自动替换为飞书超链接 |
+
+```bash
+# 使用前先设置环境变量
+export LARK_APP_ID=cli_xxxx
+export LARK_APP_SECRET=xxxx
+export FEISHU_TOKEN=t-g1047xxxx
+
+node scripts/import-table-design.js
+```
 
 ## 预置种子数据
 
